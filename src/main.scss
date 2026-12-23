@@ -1,0 +1,208 @@
+:root {
+    --page: #e5e4e1;
+    --pad: #d2cdcd;
+    --screen: #f6f6f4;
+    --text: #36362c;
+    --key: #f3f2ef;
+    --key-text: #36362c;
+    --key-edge: #a79e91;
+    --edit: #2f747a;
+    --edit-edge: #1b545a;
+    --equals: #b94c00;
+    --equals-edge: #873901;
+    --equals-text: #fff;
+}
+
+[data-theme='dark'] {
+    --page: #3a4663;
+    --pad: #242d44;
+    --screen: #181f33;
+    --text: #fff;
+    --key: #e9e4dd;
+    --key-text: #353b4a;
+    --key-edge: #b3a497;
+    --edit: #5c698f;
+    --edit-edge: #414e73;
+    --equals: #c93a2a;
+    --equals-edge: #93261a;
+}
+
+[data-theme='neon'] {
+    --page: #17062a;
+    --pad: #1e0936;
+    --screen: #1e0936;
+    --text: #ffe53d;
+    --key: #331c4d;
+    --key-text: #ffe53d;
+    --key-edge: #881c9e;
+    --edit: #56077c;
+    --edit-edge: #be15f4;
+    --equals: #00ded0;
+    --equals-edge: #6cf9f1;
+    --equals-text: #1a2327;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    background: var(--page);
+    color: var(--text);
+    font: 700 18px/1.2 'League Spartan Variable', system-ui, sans-serif;
+}
+
+main {
+    display: grid;
+    align-content: center;
+    gap: clamp(14px, 3vw, 24px);
+    width: min(540px, 100%);
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: -0.02em;
+}
+
+:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+.themes {
+    display: flex;
+    align-items: center;
+    border: 0;
+    padding: 0;
+
+    legend {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    label {
+        position: relative;
+        text-transform: capitalize;
+    }
+
+    input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    span {
+        display: grid;
+        place-items: center;
+        min-height: 44px;
+        padding: 4px 16px 0;
+        border-radius: 8px;
+    }
+
+    input:checked + span {
+        background: var(--equals);
+        color: var(--equals-text);
+    }
+
+    input:focus-visible + span {
+        outline: 3px solid var(--text);
+        outline-offset: 2px;
+    }
+}
+
+.screen {
+    display: grid;
+    align-content: center;
+    justify-items: end;
+    min-height: 136px;
+    padding: 16px 24px;
+    border-radius: 10px;
+    background: var(--screen);
+
+    .pending {
+        min-height: 26px;
+        font-size: 22px;
+        opacity: 0.75;
+    }
+
+    output {
+        max-width: 100%;
+        font-size: clamp(38px, 10vw, 60px);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-align: right;
+        overflow-wrap: anywhere;
+
+        &.small {
+            font-size: clamp(24px, 6.4vw, 38px);
+        }
+    }
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(10px, 2.6vw, 20px);
+    padding: clamp(14px, 3vw, 24px);
+    border-radius: 10px;
+    background: var(--pad);
+
+    button {
+        min-height: clamp(54px, 13vw, 66px);
+        padding: 6px 0 0;
+        border: 0;
+        border-bottom: 4px solid var(--key-edge);
+        border-radius: 10px;
+        background: var(--key);
+        color: var(--key-text);
+        font: inherit;
+        font-size: clamp(28px, 7vw, 38px);
+        line-height: 1;
+        cursor: pointer;
+
+        &:hover {
+            filter: brightness(1.12);
+        }
+
+        &:active {
+            border-bottom-width: 1px;
+            transform: translateY(2px);
+        }
+    }
+
+    .wide {
+        grid-column: span 2;
+    }
+
+    .edit {
+        border-color: var(--edit-edge);
+        background: var(--edit);
+        color: #fff;
+        font-size: clamp(20px, 5vw, 26px);
+    }
+
+    .equals {
+        border-color: var(--equals-edge);
+        background: var(--equals);
+        color: var(--equals-text);
+    }
+}
